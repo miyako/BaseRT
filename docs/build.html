@@ -150,10 +150,12 @@ python3 scripts/check-docs.py</code></pre>
         The <a href="https://github.com/basecompute/baseRT/releases/tag/v0.4.3">current engine archive</a>
         also restricts redistribution and third-party hosting. An Apache source build
         does not remove those restrictions.</p>
-      <p>Legacy component publishing is unconditionally blocked, including manual dispatch.
-        No acknowledgment bypass remains; a future wrapper-only release pipeline needs
-        separate review. The open-source tooling build remains available and does not
-        automatically become a component release. Run
+      <p>Component publishing remains unconditionally blocked, including manual dispatch.
+        The migration adds root <code>Info.plist</code> at <code>21.0.0</code> and uses
+        plist-driven version and Contents-layout actions for a future reviewed wrapper-only
+        pipeline. No acknowledgment bypass remains; enabling publication needs separate
+        review. The open-source tooling build remains available and does not automatically
+        become a component release. Run
         <code>python3 scripts/check-distribution.py</code> before source packaging.
         CI rejects engine assets, archives, symlinks and unreviewed native payloads,
         including stale/ignored component resources. Known engine paths are also ignored

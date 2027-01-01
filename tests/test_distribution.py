@@ -1,6 +1,7 @@
 import hashlib
 import importlib.util
 import json
+import plistlib
 from pathlib import Path
 import subprocess
 import tempfile
@@ -98,6 +99,16 @@ class DistributionTests(unittest.TestCase):
         self.assertNotIn("if:", gate)
         self.assertNotIn("redistribution_permission", workflow)
         self.assertEqual(workflow.count("needs: authorize"), 2)
+
+    def test_publish_uses_plist_version_and_contents_layout_without_bypassing_gate(self):
+        workflow = (ROOT / ".github/workflows/publish.yml").read_text()
+        self.assertEqual(workflow.count("miyako/4D/.github/actions/component-version@v1"), 2)
+        self.assertEqual(workflow.count("miyako/4D/.github/actions/component-layout@v1"), 2)
+        self.assertNotIn("package-set-version", workflow)
+        info = plistlib.loads((ROOT / "Info.plist").read_bytes())
+        version = info["CFBundleShortVersionString"]
+        self.assertEqual(info["CFBundleVersion"], version)
+        self.assertEqual(json.loads((ROOT / "package.json").read_text())["version"], version)
 
     def stage(self):
         files = {

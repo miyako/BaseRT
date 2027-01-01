@@ -56,8 +56,11 @@ use compatible **`.base`** weights, not llama.cpp GGUF models.
 ## Installation and source build
 
 1. Use the current source component under `BaseRT/Project` and resolve its
-   component dependencies. Existing release tags/ZIP/DMG files predate the
-   runtime removal; do not treat them as wrapper-only distributions.
+   component dependencies. The root `Info.plist` is the component version source
+   (`21.0.0`); an approved future release archive will use
+   `BaseRT.4dbase/Contents/` with `Contents/Info.plist`. Existing release
+   tags/ZIP/DMG files predate the runtime removal; do not treat them as
+   wrapper-only distributions.
 2. Obtain the BaseRT engine separately from
    [upstream v0.4.3](https://github.com/basecompute/baseRT/releases/tag/v0.4.3),
    review its license, and retain its matching libraries, Metal files, LICENSE
@@ -232,11 +235,13 @@ owned by the external download component. Cache reuse remains size-only on
 - [`build-native.yml`](.github/workflows/build-native.yml) builds pinned open
   tooling and uploads a source-only artifact, with CLI help/version checks.
   It does not publish releases or include the engine.
-- [`publish.yml`](.github/workflows/publish.yml) is **unconditionally blocked**,
-  for automatic and manual runs. Its legacy 4D packaging/signing/release steps
-  have no approved wrapper-only packaging contract. No acknowledgment can bypass
-  the gate. Source/tooling builds remain usable; enabling a future release
-  pipeline requires a separate reviewed wrapper-only packaging change.
+- [`publish.yml`](.github/workflows/publish.yml) remains **unconditionally blocked**,
+  for automatic and manual runs. The migration adds root `Info.plist` at
+  `21.0.0` and uses the plist-driven `component-version` and `component-layout`
+  actions for a future reviewed wrapper-only pipeline; no acknowledgment can
+  bypass the distribution gate. Source/tooling builds remain usable. Enabling
+  publication still requires a separate reviewed wrapper-only release contract;
+  the removed proprietary runtime is not redistributed.
 - [`check-distribution.yml`](.github/workflows/check-distribution.yml) rejects
   engine filenames, opaque archives, symlinks and unreviewed native payloads.
   Run `python3 scripts/check-distribution.py` before making a source package.
