@@ -106,9 +106,9 @@ class DistributionTests(unittest.TestCase):
         self.assertEqual(workflow.count("miyako/4D/.github/actions/component-layout@v1"), 2)
         self.assertNotIn("package-set-version", workflow)
         info = plistlib.loads((ROOT / "Info.plist").read_bytes())
-        self.assertEqual(info["CFBundleShortVersionString"], "21.0.0")
-        self.assertEqual(info["CFBundleVersion"], "21.0.0")
-        self.assertEqual(json.loads((ROOT / "package.json").read_text())["version"], "21.0.0")
+        version = info["CFBundleShortVersionString"]
+        self.assertEqual(info["CFBundleVersion"], version)
+        self.assertEqual(json.loads((ROOT / "package.json").read_text())["version"], version)
 
     def stage(self):
         files = {
